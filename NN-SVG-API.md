@@ -76,7 +76,7 @@ And AlexNet depends on Three.js and some extra libraries from Three.js not inclu
 2. LeNet:
 ```
     lenet.style({'color1_': color1,
-                 'color2_ ':color2,
+                 'color2_': color2,
                  'borderWidth_': borderWidth,
                  'rectOpacity_': rectOpacity,
                  'showLabels_': showLabels});
@@ -85,8 +85,8 @@ And AlexNet depends on Three.js and some extra libraries from Three.js not inclu
 3. AlexNet:
 ```
     alexnet.style({'color1_': color1,
-                   'color2_ ':color2,
-                   'color3_ ':color3,
+                   'color2_':color2,
+                   'color3_':color3,
                    'rectOpacity_': rectOpacity,
                    'strideOpacity_': strideOpacity});
 ```
