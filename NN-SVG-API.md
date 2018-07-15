@@ -32,63 +32,74 @@ And AlexNet depends on Three.js and some extra libraries from Three.js not inclu
 1. FCNN: 
 
 ```
-    fcnn.redraw({'architecture_':architecture, 'showBias_':bool, 'showLabels_':bool});
-    fcnn.redistribute({'betweenNodesInLayer_':int, 'betweenLayers_':int, 'nnDirection_':'right' or 'down'});
+    // only mandatory parameter(s): 'architecture_'
+    fcnn.redraw({'architecture_': array<int>, 'showBias_':bool, 'showLabels_':bool}); 
+    // only mandatory parameter(s): 'betweenNodesInLayer_'
+    fcnn.redistribute({'betweenNodesInLayer_': array<int>, 
+                       'betweenLayers_': int, 
+                       'nnDirection_': 'right' or 'up'});
 ```
+
+The most meaningful parameters to NN-SVG are those that describe the NN's architecture. In this case, that parameter is `architecture`, and it can simply be an array of integers, which represent the dimensions of each fully connected layer. 
 
 2. LeNet:
 ```
+    // only mandatory parameter(s): 'architecture_', 'architecture2_'
     lenet.redraw({'architecture_':architecture, 'architecture2_':architecture2});
+    // no mandatory parameters
     lenet.redistribute({betweenLayers_=array<int>, betweenSquares_=int});
 ```
 
+In this case, 
+
 3. AlexNet:
 ```
+     // only mandatory parameter(s): 'architecture_', 'architecture2_'
      alexnet.redraw({'architecture_': architecture,
                      'architecture2_': architecture2,
-                     'betweenLayers_': betweenLayers,
-                     'logDepth_': logDepth,
-                     'depthScale_': depthScale,
-                     'logWidth_': logWidth,
-                     'widthScale_': widthScale,
-                     'logConvSize_': logConvSize,
-                     'convScale_': convScale,
-                     'showDims_': showDims});
+                     'betweenLayers_': int,
+                     'logDepth_': bool,
+                     'depthScale_': int,
+                     'logWidth_': bool,
+                     'widthScale_': int,
+                     'logConvSize_': bool,
+                     'convScale_': int,
+                     'showDims_': bool});
 ```
 
 ## III. Style the network: 
 1. FCNN: 
 
 ```
-    fcnn.style({'edgeWidthProportional_': edgeWidthProportional,
-                'edgeWidth_': edgeWidth,
-                'edgeOpacityProportional_': edgeOpacityProportional,
-                'edgeOpacity_': edgeOpacity,
-                'negativeEdgeColor_': negativeEdgeColor,
-                'positiveEdgeColor_': positiveEdgeColor,
-                'edgeColorProportional_': edgeColorProportional,
-                'defaultEdgeColor_': defaultEdgeColor,
-                'nodeDiameter_': nodeDiameter,
-                'nodeColor_': nodeColor,
-                'nodeBorderColor_': nodeBorderColor});
+    fcnn.style({'edgeWidthProportional_': bool,
+                'edgeWidth_': int,
+                'edgeOpacityProportional_': bool,
+                'edgeOpacity_': float in [0,1],
+                'negativeEdgeColor_': color,
+                'positiveEdgeColor_': color,
+                'edgeColorProportional_': bool,
+                'defaultEdgeColor_': color,
+                'nodeDiameter_': int,
+                'nodeColor_': color,
+                'nodeBorderColor_': color});
 ```
 
 2. LeNet:
 ```
-    lenet.style({'color1_': color1,
-                 'color2_': color2,
-                 'borderWidth_': borderWidth,
-                 'rectOpacity_': rectOpacity,
-                 'showLabels_': showLabels});
+    lenet.style({'color1_': color,
+                 'color2_': color,
+                 'borderWidth_': int,
+                 'rectOpacity_': float in [0,1],
+                 'showLabels_': bool});
 ```
 
 3. AlexNet:
 ```
-    alexnet.style({'color1_': color1,
-                   'color2_':color2,
-                   'color3_':color3,
-                   'rectOpacity_': rectOpacity,
-                   'strideOpacity_': strideOpacity});
+    alexnet.style({'color1_': color,
+                   'color2_': color,
+                   'color3_': color,
+                   'rectOpacity_': float in [0,1],
+                   'strideOpacity_': float in [0,1]});
 ```
 
 
