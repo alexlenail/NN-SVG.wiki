@@ -15,7 +15,7 @@ And then create a neural network:
 
         fcnn = FCNN();  // or lenet = LeNet(); or alexnet = AlexNet();
 ```
-Note: FCNN.js and LeNet.js depend on D3v5: 
+**Note:** FCNN.js and LeNet.js depend on D3v5: 
 ```
     <script type="text/javascript" src="https://d3js.org/d3.v5.min.js"></script>
 ```
@@ -28,4 +28,72 @@ And AlexNet depends on Three.js and some extra libraries from Three.js not inclu
 ```
 
 ## II. Draw the Network: 
+
+1. FCNN: 
+
+```
+    fcnn.redraw({'architecture_':architecture, 'showBias_':bool, 'showLabels_':bool});
+    fcnn.redistribute({'betweenNodesInLayer_':int, 'betweenLayers_':int, 'nnDirection_':'right' or 'down'});
+```
+
+2. LeNet:
+```
+    lenet.redraw({'architecture_':architecture, 'architecture2_':architecture2});
+    lenet.redistribute({betweenLayers_=array<int>, betweenSquares_=int});
+```
+
+3. AlexNet:
+```
+     alexnet.redraw({'scene_': scene,
+                     'architecture_': architecture,
+                     'architecture2_': architecture2,
+                     'betweenLayers_': betweenLayers,
+                     'logDepth_': logDepth,
+                     'depthScale_': depthScale,
+                     'logWidth_': logWidth,
+                     'widthScale_': widthScale,
+                     'logConvSize_': logConvSize,
+                     'convScale_': convScale,
+                     'showDims_': showDims});
+```
+
+## III. Style the network: 
+1. FCNN: 
+
+```
+    fcnn.style({'edgeWidthProportional_': edgeWidthProportional,
+                'edgeWidth_': edgeWidth,
+                'edgeOpacityProportional_': edgeOpacityProportional,
+                'edgeOpacity_': edgeOpacity,
+                'negativeEdgeColor_': negativeEdgeColor,
+                'positiveEdgeColor_': positiveEdgeColor,
+                'edgeColorProportional_': edgeColorProportional,
+                'defaultEdgeColor_': defaultEdgeColor,
+                'nodeDiameter_': nodeDiameter,
+                'nodeColor_': nodeColor,
+                'nodeBorderColor_': nodeBorderColor});
+```
+
+2. LeNet:
+```
+    lenet.style({'color1_': color1,
+                 'color2_ ':color2,
+                 'borderWidth_': borderWidth,
+                 'rectOpacity_': rectOpacity,
+                 'showLabels_': showLabels});
+```
+
+3. AlexNet:
+```
+    alexnet.style({'color1_': color1,
+                   'color2_ ':color2,
+                   'color3_ ':color3,
+                   'rectOpacity_': rectOpacity,
+                   'strideOpacity_': strideOpacity});
+```
+
+
+
+
+
 
