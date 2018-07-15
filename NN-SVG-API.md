@@ -44,8 +44,7 @@ And AlexNet depends on Three.js and some extra libraries from Three.js not inclu
 
 3. AlexNet:
 ```
-     alexnet.redraw({'scene_': scene,
-                     'architecture_': architecture,
+     alexnet.redraw({'architecture_': architecture,
                      'architecture2_': architecture2,
                      'betweenLayers_': betweenLayers,
                      'logDepth_': logDepth,
