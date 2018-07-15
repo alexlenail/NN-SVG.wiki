@@ -81,7 +81,10 @@ and `architecture2` is still an array of integers.
 
 **Note:** `stride` is a misnomer -- 'stride' actually represents the size of the convolutional filter. 
 
-## III. Style the network: 
+## III. Style the network:
+
+All parameters are always optional. 
+ 
 1. FCNN: 
 
 ```
