@@ -29,7 +29,7 @@ And AlexNet depends on Three.js and some extra libraries from Three.js not inclu
 
 ## II. Draw the Network: 
 
-1. FCNN: 
+#### 1. FCNN: 
 
 ```
     // only mandatory parameter(s): 'architecture_'
