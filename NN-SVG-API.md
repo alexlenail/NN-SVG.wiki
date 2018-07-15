@@ -45,18 +45,24 @@ The most meaningful parameters to NN-SVG are those that describe the NN's archit
 #### 2. LeNet:
 ```
     // only mandatory parameter(s): 'architecture_', 'architecture2_'
-    lenet.redraw({'architecture_':architecture, 'architecture2_':architecture2});
+    lenet.redraw({'architecture_': architecture, 'architecture2_': array<int>});
     // no mandatory parameters
-    lenet.redistribute({betweenLayers_=array<int>, betweenSquares_=int});
+    lenet.redistribute({'betweenLayers_': array<int>, 'betweenSquares_': int});
 ```
 
-In this case, 
+In this case, `architecture` must be an array of Objects describing each convolutional layer, e.g.: 
+```
+[{'numberOfSquares': 24, 'squareWidth': 16, 'stride': 8}, ...]
+```
+and `architecture2` must be an array of integers representing the fully connected layers in the CNN. 
+
+**Note:** `stride` is a misnomer -- 'stride' actually represents the size of the convolutional filter. 
 
 #### 3. AlexNet:
 ```
      // only mandatory parameter(s): 'architecture_', 'architecture2_'
      alexnet.redraw({'architecture_': architecture,
-                     'architecture2_': architecture2,
+                     'architecture2_': array<int>,
                      'betweenLayers_': int,
                      'logDepth_': bool,
                      'depthScale_': int,
@@ -66,6 +72,14 @@ In this case,
                      'convScale_': int,
                      'showDims_': bool});
 ```
+
+Since AlexNet uses Three.js, drawing and distributing is taken in one step, and we cannot redistribute independently of redrawing. In this case, `architecture` is an array of objects like: 
+```
+[{widthAndHeight: 224, depth: 3, stride: 11}, ...]
+```
+and `architecture2` is still an array of integers. 
+
+**Note:** `stride` is a misnomer -- 'stride' actually represents the size of the convolutional filter. 
 
 ## III. Style the network: 
 1. FCNN: 
