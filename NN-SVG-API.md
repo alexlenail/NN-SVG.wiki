@@ -42,7 +42,7 @@ And AlexNet depends on Three.js and some extra libraries from Three.js not inclu
 
 The most meaningful parameters to NN-SVG are those that describe the NN's architecture. In this case, that parameter is `architecture`, and it can simply be an array of integers, which represent the dimensions of each fully connected layer. 
 
-2. LeNet:
+#### 2. LeNet:
 ```
     // only mandatory parameter(s): 'architecture_', 'architecture2_'
     lenet.redraw({'architecture_':architecture, 'architecture2_':architecture2});
@@ -52,7 +52,7 @@ The most meaningful parameters to NN-SVG are those that describe the NN's archit
 
 In this case, 
 
-3. AlexNet:
+#### 3. AlexNet:
 ```
      // only mandatory parameter(s): 'architecture_', 'architecture2_'
      alexnet.redraw({'architecture_': architecture,
